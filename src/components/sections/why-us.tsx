@@ -4,7 +4,7 @@ import { Reveal } from "@/components/shared/reveal";
 
 const benefits = [
   {
-    label: "HIPAA-Compliant by Design",
+    label: "Bank-Level Data Security",
     detail:
       "Encrypted systems, signed BAAs, role-based access, and audited workflows on every engagement.",
   },

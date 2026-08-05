@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, MapPin, Phone, Printer, Clock } from "lucide-react";
+import { Mail, MapPin, Printer, Clock } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
 import { LinkedInIcon, FacebookIcon, XIcon } from "@/components/shared/social-icons";
 import { SmoothAnchor } from "@/components/shared/smooth-anchor";
@@ -27,8 +27,8 @@ export function Footer() {
           <div>
             <Logo light showSubline={false} />
             <p className="mt-4 max-w-[32ch] text-sm text-white/75">
-              HIPAA-compliant medical billing and revenue cycle management for
-              modern US healthcare practices.
+              Medical billing and revenue cycle management for modern US
+              healthcare practices.
             </p>
             <div className="mt-5 flex items-center gap-3">
               <a
@@ -103,12 +103,6 @@ export function Footer() {
             </h3>
             <ul className="mt-4 space-y-3 text-[15px] text-white/80">
               <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                <a href={site.phoneHref} className="hover:text-accent">
-                  {site.phone}
-                </a>
-              </li>
-              <li className="flex items-center gap-2">
                 <Printer className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                 {site.fax}
               </li>
@@ -120,7 +114,11 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                {fullAddress}
+                <span>
+                  {site.locationLabel}
+                  <br />
+                  {fullAddress}
+                </span>
               </li>
               <li className="flex items-center gap-2">
                 <Clock className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />

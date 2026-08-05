@@ -15,7 +15,7 @@ export function Services() {
           id="services-heading"
           eyebrow="Our Services"
           title="End-to-End Medical Billing Services for Modern Practices"
-          intro="Every Visiflow.health service is delivered under strict HIPAA compliance by US-supervised billing specialists — whether you need full revenue cycle management or a single gap filled."
+          intro="Every Visiflow.health service is delivered by US-supervised billing specialists — whether you need full revenue cycle management or a single gap filled."
         />
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
           {services.map((service, index) => (

@@ -10,15 +10,17 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Logo } from "@/components/layout/logo";
-import { navLinks } from "@/components/layout/nav-links";
+import { navLinks, megaMenuLabels } from "@/components/layout/nav-links";
 import { SmoothAnchor } from "@/components/shared/smooth-anchor";
 import { site } from "@/config/site";
+import { specialties } from "@/data/specialties";
 import { cn } from "@/lib/utils";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [activeHash, setActiveHash] = useState("#home");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -68,19 +70,56 @@ export function Header() {
           aria-label="Primary"
           className="hidden items-center gap-7 lg:flex"
         >
-          {navLinks.map((link) => (
-            <SmoothAnchor
-              key={link.href}
-              href={link.href}
-              className={cn(
-                "relative py-1 text-[17px] font-medium text-foreground/80 hover:text-foreground",
-                activeHash === link.href &&
-                  "text-foreground after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-full after:bg-primary"
-              )}
-            >
-              {link.label}
-            </SmoothAnchor>
-          ))}
+          {navLinks.map((link) => {
+            const hasMegaMenu = (megaMenuLabels as readonly string[]).includes(
+              link.label
+            );
+            return (
+              <div
+                key={link.href}
+                className="relative"
+                onMouseEnter={() => hasMegaMenu && setOpenMenu(link.label)}
+                onMouseLeave={() => hasMegaMenu && setOpenMenu(null)}
+              >
+                <SmoothAnchor
+                  href={link.href}
+                  className={cn(
+                    "relative py-1 text-[17px] font-medium text-foreground/80 hover:text-foreground",
+                    activeHash === link.href &&
+                      "text-foreground after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-full after:bg-primary"
+                  )}
+                >
+                  {link.label}
+                </SmoothAnchor>
+
+                {hasMegaMenu && (
+                  <div
+                    className={cn(
+                      "absolute left-1/2 top-full z-50 w-[320px] -translate-x-1/2 pt-3 transition-all duration-150",
+                      openMenu === link.label
+                        ? "pointer-events-auto translate-y-0 opacity-100"
+                        : "pointer-events-none -translate-y-1 opacity-0"
+                    )}
+                  >
+                    <div className="rounded-[14px] border border-mint-border bg-white p-4 shadow-lg">
+                      <div className="flex flex-wrap gap-2">
+                        {specialties.map((specialty) => (
+                          <SmoothAnchor
+                            key={specialty}
+                            href="#contact"
+                            onNavigate={() => setOpenMenu(null)}
+                            className="rounded-full bg-mint px-3.5 py-1.5 text-sm font-medium text-primary-deep hover:bg-mint-border"
+                          >
+                            {specialty}
+                          </SmoothAnchor>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </nav>
 
         <div className="hidden lg:block">

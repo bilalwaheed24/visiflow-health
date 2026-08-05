@@ -68,7 +68,6 @@ export async function POST(request: Request) {
     email,
     organization,
     specialty,
-    claimVolume,
     subject,
     message,
     smsConsent,
@@ -83,7 +82,6 @@ export async function POST(request: Request) {
     <p><strong>Email:</strong> ${escapeHtml(email)}</p>
     ${organization ? `<p><strong>Practice/Organization:</strong> ${escapeHtml(organization)}</p>` : ""}
     ${specialty ? `<p><strong>Specialty:</strong> ${escapeHtml(specialty)}</p>` : ""}
-    ${claimVolume ? `<p><strong>Monthly Claim Volume:</strong> ${escapeHtml(claimVolume)}</p>` : ""}
     ${subject ? `<p><strong>Subject:</strong> ${escapeHtml(subject)}</p>` : ""}
     <p><strong>SMS Consent:</strong> ${smsConsent ? "Yes" : "No"}</p>
     <p><strong>Message:</strong></p>
@@ -98,7 +96,6 @@ export async function POST(request: Request) {
       email,
       organization,
       specialty,
-      claimVolume,
       subject,
       message,
       smsConsent,

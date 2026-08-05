@@ -1,22 +1,12 @@
 export const site = {
   name: "Visiflow.health",
-  legalName: "Visiflow Health LLC",
-  owner: "Saad",
-  founder: {
-    name: "Saad",
-    title: "Founder",
-    initial: "S",
-    photo: undefined as string | undefined,
-    statement:
-      "I started Visiflow.health after watching good practices lose real money to preventable denials and slow follow-up. Billing isn't glamorous work, but it decides whether a clinic stays independent. Our promise is simple: certified people who know your specialty, complete transparency in what we're doing and what it's earning you, and a real person you can call. If we're not measurably improving your collections, you shouldn't keep us.",
-  },
+  legalName: "Visiflow Health",
   tagline: "Smarter Medical Billing. Faster Payments.",
   url: "https://visiflowhealth.com",
-  phone: "(888) 555-0142",
-  phoneHref: "tel:+18885550142",
   fax: "(855) 555-0198",
-  email: "info@visiflowhealth.com",
-  supportEmail: "support@visiflowhealth.com",
+  email: "info@visiflow.health",
+  supportEmail: "support@visiflow.health",
+  locationLabel: "Based in Virginia",
   address: {
     street: "4501 Daly Drive, Suite 300",
     city: "Chantilly",

@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone, Printer, Clock } from "lucide-react";
+import { Mail, MapPin, Printer, Clock } from "lucide-react";
 import { ContactForm } from "@/components/sections/contact-form";
 import { LinkedInIcon, FacebookIcon } from "@/components/shared/social-icons";
 import { site, fullAddress } from "@/config/site";
@@ -38,24 +38,22 @@ export function Contact() {
 
           <ul className="mt-8 space-y-4 text-lg">
             <li className="flex items-center gap-3">
-              <Phone className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
-              <a href={site.phoneHref} className="hover:text-primary">
-                {site.phone}
+              <Mail className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+              <a href={`mailto:${site.email}`} className="hover:text-primary">
+                {site.email}
               </a>
             </li>
             <li className="flex items-center gap-3">
               <Printer className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
               {site.fax}
             </li>
-            <li className="flex items-center gap-3">
-              <Mail className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
-              <a href={`mailto:${site.email}`} className="hover:text-primary">
-                {site.email}
-              </a>
-            </li>
             <li className="flex items-start gap-3">
               <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
-              {fullAddress}
+              <span>
+                {site.locationLabel}
+                <br />
+                {fullAddress}
+              </span>
             </li>
             <li className="flex items-center gap-3">
               <Clock className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />

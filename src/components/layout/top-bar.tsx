@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone, Printer } from "lucide-react";
+import { Mail, MapPin, Printer } from "lucide-react";
 import { site, fullAddress } from "@/config/site";
 
 export function TopBar() {
@@ -17,13 +17,10 @@ export function TopBar() {
           {fullAddress}
         </p>
         <div className="flex items-center gap-4">
-          <a
-            href={site.phoneHref}
-            className="flex items-center gap-1.5 hover:text-accent"
-          >
-            <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-            Call Now: {site.phone}
-          </a>
+          <span className="flex items-center gap-1.5 text-white/85">
+            <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+            {site.locationLabel}
+          </span>
           <span className="flex items-center gap-1.5 text-white/85">
             <Printer className="h-3.5 w-3.5" aria-hidden="true" />
             Fax: {site.fax}

@@ -32,7 +32,7 @@ export function Logo({
       <div className="leading-tight">
         <span
           className={cn(
-            "text-lg font-extrabold tracking-tight",
+            "text-3xl font-extrabold tracking-tight",
             light ? "text-white" : "text-foreground"
           )}
         >

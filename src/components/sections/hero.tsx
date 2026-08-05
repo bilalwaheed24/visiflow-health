@@ -4,7 +4,6 @@ import { HeroScene } from "@/components/sections/hero-scene";
 import { site } from "@/config/site";
 
 const trustChips = [
-  "HIPAA Compliant",
   "98% Clean Claim Rate",
   "US-Based Support",
   "No Long-Term Contracts",
@@ -27,7 +26,7 @@ export function Hero() {
 
       <div className="relative mx-auto flex max-w-[1200px] flex-col items-start px-6 py-24 md:px-8 md:py-32">
         <p className="text-eyebrow text-sm font-bold uppercase tracking-[0.14em] text-primary">
-          HIPAA-Compliant Medical Billing &amp; RCM
+          Medical Billing &amp; Revenue Cycle Management
         </p>
         <h1
           id="hero-heading"
@@ -38,8 +37,8 @@ export function Hero() {
         <p className="mt-6 max-w-[52ch] text-xl leading-[1.65] text-muted-foreground">
           Visiflow.health is a US-based medical billing and revenue cycle
           management company helping physicians, clinics, and telehealth
-          practices increase collections, cut claim denials, and eliminate
-          administrative burnout.
+          practices <strong className="font-bold text-foreground">increase collections, cut claim denials, and
+          eliminate administrative burnout</strong>.
         </p>
 
         <ul className="mt-8 flex flex-wrap gap-3">

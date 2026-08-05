@@ -10,7 +10,6 @@ export function buildMedicalBusinessSchema() {
     url: site.url,
     logo: `${site.url}/logo.svg`,
     image: `${site.url}/og-image.png`,
-    telephone: site.phone,
     faxNumber: site.fax,
     email: site.email,
     address: {
@@ -45,7 +44,6 @@ export function buildMedicalBusinessSchema() {
       "HIPAA-compliant medical billing, coding, credentialing, and revenue cycle management for US healthcare practices.",
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: site.phone,
       contactType: "customer service",
       email: site.email,
       areaServed: "US",

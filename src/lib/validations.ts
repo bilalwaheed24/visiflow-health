@@ -16,7 +16,6 @@ export const contactFormSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address."),
   organization: z.string().trim().max(120).optional().or(z.literal("")),
   specialty: z.string().trim().max(60).optional().or(z.literal("")),
-  claimVolume: z.string().trim().max(20).optional().or(z.literal("")),
   subject: z.string().trim().max(150).optional().or(z.literal("")),
   message: z
     .string()
@@ -34,10 +33,3 @@ export const contactFormSchema = z.object({
 });
 
 export type ContactFormValues = z.infer<typeof contactFormSchema>;
-
-export const claimVolumeOptions = [
-  { value: "<500", label: "Under 500 / month" },
-  { value: "500-2000", label: "500 – 2,000 / month" },
-  { value: "2000-5000", label: "2,000 – 5,000 / month" },
-  { value: "5000+", label: "5,000+ / month" },
-] as const;

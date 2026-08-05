@@ -21,7 +21,6 @@ import { specialties } from "@/data/specialties";
 import { site } from "@/config/site";
 import {
   contactFormSchema,
-  claimVolumeOptions,
   type ContactFormValues,
 } from "@/lib/validations";
 
@@ -50,7 +49,6 @@ export function ContactForm() {
       email: "",
       organization: "",
       specialty: "",
-      claimVolume: "",
       subject: "",
       message: "",
       smsConsent: false,
@@ -60,7 +58,6 @@ export function ContactForm() {
   });
 
   const specialtyValue = watch("specialty");
-  const claimVolumeValue = watch("claimVolume");
   const privacyConsent = watch("privacyConsent");
   const smsConsent = watch("smsConsent");
 
@@ -200,43 +197,23 @@ export function ContactForm() {
           />
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <Label htmlFor="specialty">Specialty</Label>
-            <Select
-              value={specialtyValue}
-              onValueChange={(value) => setValue("specialty", value)}
-            >
-              <SelectTrigger id="specialty" className="mt-1.5 min-h-[48px] w-full">
-                <SelectValue placeholder="Select a specialty" />
-              </SelectTrigger>
-              <SelectContent>
-                {specialties.map((specialty) => (
-                  <SelectItem key={specialty} value={specialty}>
-                    {specialty}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div>
-            <Label htmlFor="claimVolume">Monthly Claim Volume</Label>
-            <Select
-              value={claimVolumeValue}
-              onValueChange={(value) => setValue("claimVolume", value)}
-            >
-              <SelectTrigger id="claimVolume" className="mt-1.5 min-h-[48px] w-full">
-                <SelectValue placeholder="Select a range" />
-              </SelectTrigger>
-              <SelectContent>
-                {claimVolumeOptions.map((option) => (
-                  <SelectItem key={option.value} value={option.value}>
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+        <div>
+          <Label htmlFor="specialty">Specialty</Label>
+          <Select
+            value={specialtyValue}
+            onValueChange={(value) => setValue("specialty", value)}
+          >
+            <SelectTrigger id="specialty" className="mt-1.5 min-h-[48px] w-full">
+              <SelectValue placeholder="Select a specialty" />
+            </SelectTrigger>
+            <SelectContent>
+              {specialties.map((specialty) => (
+                <SelectItem key={specialty} value={specialty}>
+                  {specialty}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
 
         <div>
@@ -274,13 +251,13 @@ export function ContactForm() {
           />
           <div>
             <Label htmlFor="smsConsent" className="text-sm font-medium leading-normal">
-              I agree to receive SMS updates from Visiflow Health LLC
+              I agree to receive SMS updates from {site.legalName}
             </Label>
             <p className="mt-1 text-[13px] leading-[1.5] text-muted-foreground">
               By opting in for text messages, you agree to receive appointment
-              reminders and important updates from Visiflow Health LLC at the
+              reminders and important updates from {site.legalName} at the
               number provided. Message frequency varies. Msg &amp; data rates
-              may apply. Reply HELP – {site.phone} for help. Reply STOP to
+              may apply. Reply HELP for help. Reply STOP to
               unsubscribe. View our{" "}
               <button
                 type="button"

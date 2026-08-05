@@ -29,12 +29,18 @@ export function Compliance() {
             Your Data Is Protected at Every Step
           </h2>
           <p className="mx-auto mt-5 max-w-[68ch] text-lg leading-[1.7] text-white/85">
-            Visiflow.health operates under full HIPAA compliance. Protected
-            health information is encrypted in transit and at rest, access is
-            restricted by role, activity is logged and audited, and every team
-            member completes annual HIPAA training. We sign a Business
-            Associate Agreement (BAA) with every client before a single claim
-            is touched.
+            Visiflow.health operates under full HIPAA compliance.{" "}
+            <strong className="font-bold text-white">
+              Protected health information is encrypted in transit and at
+              rest, access is restricted by role, activity is logged and
+              audited
+            </strong>
+            , and every team member completes annual HIPAA training. We sign
+            a{" "}
+            <strong className="font-bold text-white">
+              Business Associate Agreement (BAA)
+            </strong>{" "}
+            with every client before a single claim is touched.
           </p>
           <ul className="mt-8 flex flex-wrap justify-center gap-3">
             {chips.map((chip) => (
