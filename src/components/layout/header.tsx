@@ -30,10 +30,45 @@ import { Logo } from "@/components/layout/logo";
 import { navLinks, megaMenuLabels } from "@/components/layout/nav-links";
 import { SmoothAnchor } from "@/components/shared/smooth-anchor";
 import { site } from "@/config/site";
-import { specialties, specialtyList, type SpecialtyIconId } from "@/data/specialties";
+import { specialties } from "@/data/specialties";
 import { cn } from "@/lib/utils";
 
-const serviceMenuIcons: Record<SpecialtyIconId, LucideIcon> = {
+type ServiceMenuIconId =
+  | "Brain"
+  | "Filter"
+  | "Radiation"
+  | "Bone"
+  | "HeartPulse"
+  | "Apple"
+  | "Smile"
+  | "Droplet"
+  | "Sun"
+  | "Baby"
+  | "Ribbon"
+  | "Bandage"
+  | "Flower"
+  | "Ear";
+
+// Hardcoded independently of data/specialties.ts so this dropdown always shows
+// the medical-specialty list regardless of what the Specialty section displays.
+const serviceMenuItems: { name: string; icon: ServiceMenuIconId }[] = [
+  { name: "Mental Health Billing", icon: "Brain" },
+  { name: "Nephrology Billing", icon: "Filter" },
+  { name: "Radiology Billing", icon: "Radiation" },
+  { name: "Orthopedic Billing", icon: "Bone" },
+  { name: "Cardiology Billing", icon: "HeartPulse" },
+  { name: "Dietitian Billing", icon: "Apple" },
+  { name: "Dental Billing", icon: "Smile" },
+  { name: "Urology Billing", icon: "Droplet" },
+  { name: "Dermatology Billing", icon: "Sun" },
+  { name: "Pediatric Billing", icon: "Baby" },
+  { name: "Oncology Billing", icon: "Ribbon" },
+  { name: "Wound Care Billing", icon: "Bandage" },
+  { name: "Allergy Billing", icon: "Flower" },
+  { name: "ENT Billing", icon: "Ear" },
+];
+
+const serviceMenuIcons: Record<ServiceMenuIconId, LucideIcon> = {
   Brain,
   Filter,
   Radiation,
@@ -137,7 +172,7 @@ export function Header() {
                   >
                     <div className="rounded-[14px] border border-mint-border bg-white p-5 shadow-lg">
                       <div className="grid grid-cols-3 gap-2">
-                        {specialtyList.map((specialty) => {
+                        {serviceMenuItems.map((specialty) => {
                           const Icon = serviceMenuIcons[specialty.icon];
                           return (
                             <SmoothAnchor
