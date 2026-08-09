@@ -2,11 +2,11 @@ import { TopBar } from "@/components/layout/top-bar";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { StickyCallBar } from "@/components/layout/sticky-call-bar";
+import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { Hero } from "@/components/sections/hero";
 import { Stats } from "@/components/sections/stats";
 import { Services } from "@/components/sections/services";
 import { WhyUs } from "@/components/sections/why-us";
-import { Compliance } from "@/components/sections/compliance";
 import { Process } from "@/components/sections/process";
 import { Specialties } from "@/components/sections/specialties";
 import { Testimonials } from "@/components/sections/testimonials";
@@ -23,7 +23,6 @@ export default function Home() {
         <Stats />
         <Services />
         <WhyUs />
-        <Compliance />
         <Process />
         <Specialties />
         <Testimonials />
@@ -32,6 +31,7 @@ export default function Home() {
       </main>
       <Footer />
       <StickyCallBar />
+      <WhatsAppButton />
     </div>
   );
 }

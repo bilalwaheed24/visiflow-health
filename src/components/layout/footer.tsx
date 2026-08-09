@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, MapPin, Printer, Clock } from "lucide-react";
+import { Mail, MapPin, Phone, Clock } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
 import { LinkedInIcon, FacebookIcon, XIcon } from "@/components/shared/social-icons";
 import { SmoothAnchor } from "@/components/shared/smooth-anchor";
@@ -103,8 +103,10 @@ export function Footer() {
             </h3>
             <ul className="mt-4 space-y-3 text-[15px] text-white/80">
               <li className="flex items-center gap-2">
-                <Printer className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                {site.fax}
+                <Phone className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                <a href={`tel:${site.phoneHref}`} className="hover:text-accent">
+                  {site.phone}
+                </a>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />

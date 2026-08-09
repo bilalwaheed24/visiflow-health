@@ -11,13 +11,14 @@ export function Logo({
   className?: string;
 }) {
   return (
-    <div className={cn("flex items-center gap-2.5", className)}>
+    <div className={cn("flex items-center gap-3", className)}>
       <svg
-        width="36"
-        height="36"
+        width="48"
+        height="48"
         viewBox="0 0 36 36"
         fill="none"
         aria-hidden="true"
+        className="h-10 w-10 shrink-0 md:h-12 md:w-12"
       >
         <circle cx="18" cy="18" r="17" stroke="#34D399" strokeWidth="1.5" />
         <path
@@ -32,7 +33,7 @@ export function Logo({
       <div className="leading-tight">
         <span
           className={cn(
-            "text-3xl font-extrabold tracking-tight",
+            "text-[1.75rem] font-extrabold tracking-tight md:text-[2.1rem]",
             light ? "text-white" : "text-foreground"
           )}
         >
@@ -41,7 +42,7 @@ export function Logo({
         {showSubline && (
           <p
             className={cn(
-              "text-[11px] font-medium",
+              "text-xs font-medium md:text-[13px]",
               light ? "text-white/70" : "text-muted-foreground"
             )}
           >

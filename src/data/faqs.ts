@@ -40,6 +40,6 @@ export const faqs: Faq[] = [
   {
     question: "Where is Visiflow.health located?",
     answer:
-      "We are headquartered in Chantilly, Virginia and serve practices in all 50 states.",
+      "We are headquartered in Manassas, Virginia and serve practices in all 50 states.",
   },
 ];

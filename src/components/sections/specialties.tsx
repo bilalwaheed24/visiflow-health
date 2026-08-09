@@ -1,5 +1,42 @@
+import {
+  Brain,
+  Filter,
+  Radiation,
+  Bone,
+  HeartPulse,
+  Apple,
+  Smile,
+  Droplet,
+  Sun,
+  Baby,
+  Ribbon,
+  Bandage,
+  Flower,
+  Ear,
+  type LucideIcon,
+} from "lucide-react";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { specialties } from "@/data/specialties";
+import { Reveal } from "@/components/shared/reveal";
+import { Button } from "@/components/ui/button";
+import { SmoothAnchor } from "@/components/shared/smooth-anchor";
+import { specialtyList, type SpecialtyIconId } from "@/data/specialties";
+
+const icons: Record<SpecialtyIconId, LucideIcon> = {
+  Brain,
+  Filter,
+  Radiation,
+  Bone,
+  HeartPulse,
+  Apple,
+  Smile,
+  Droplet,
+  Sun,
+  Baby,
+  Ribbon,
+  Bandage,
+  Flower,
+  Ear,
+};
 
 export function Specialties() {
   return (
@@ -16,16 +53,29 @@ export function Specialties() {
           align="center"
           className="mx-auto"
         />
-        <ul className="mt-10 flex flex-wrap justify-center gap-3">
-          {specialties.map((specialty) => (
-            <li
-              key={specialty}
-              className="rounded-full bg-mint px-5 py-2.5 text-base font-medium text-primary-deep"
-            >
-              {specialty}
-            </li>
-          ))}
+        <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
+          {specialtyList.map((specialty, index) => {
+            const Icon = icons[specialty.icon];
+            return (
+              <Reveal key={specialty.name} delay={(index % 6) * 60} as="li">
+                <div className="flex items-center gap-4 rounded-[14px] border border-mint-border bg-white p-5 shadow-[0_1px_3px_rgba(16,24,40,0.06)] transition-all duration-[220ms] ease-out hover:-translate-y-1 hover:border-accent hover:shadow-[0_12px_28px_rgba(21,156,92,0.12)]">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-mint">
+                    <Icon className="h-6 w-6 text-primary" aria-hidden="true" />
+                  </div>
+                  <span className="text-lg font-semibold text-foreground">
+                    {specialty.name}
+                  </span>
+                </div>
+              </Reveal>
+            );
+          })}
         </ul>
+
+        <div className="mt-10 flex justify-center md:justify-end">
+          <Button asChild size="lg" className="bg-primary hover:bg-primary-hover">
+            <SmoothAnchor href="#contact">View All Medical Specialties</SmoothAnchor>
+          </Button>
+        </div>
       </div>
     </section>
   );

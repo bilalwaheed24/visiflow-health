@@ -1,8 +1,14 @@
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, ShieldCheck, type LucideIcon } from "lucide-react";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal } from "@/components/shared/reveal";
 
-const benefits = [
+type Benefit = {
+  label: string;
+  detail: string;
+  icon?: LucideIcon;
+};
+
+const benefits: Benefit[] = [
   {
     label: "Bank-Level Data Security",
     detail:
@@ -18,8 +24,10 @@ const benefits = [
     detail: "Monthly collections, denial, and AR dashboards. No black boxes.",
   },
   {
-    label: "No Long-Term Contracts",
-    detail: "Month-to-month. We keep your business by earning it.",
+    label: "HIPAA Compliance",
+    detail:
+      "Full HIPAA-compliant practices — encrypted PHI, signed BAAs, and annual staff training.",
+    icon: ShieldCheck,
   },
   {
     label: "Fast 7-Day Onboarding",
@@ -47,10 +55,12 @@ export function WhyUs() {
             title="Built for Practices That Want a True Billing Partner"
           />
           <ul className="mt-10 space-y-7">
-            {benefits.map((benefit, index) => (
+            {benefits.map((benefit, index) => {
+              const Icon = benefit.icon ?? CheckCircle2;
+              return (
               <Reveal key={benefit.label} delay={index * 60} as="li">
                 <div className="flex gap-3">
-                  <CheckCircle2
+                  <Icon
                     className="mt-1 h-6 w-6 shrink-0 text-primary"
                     aria-hidden="true"
                   />
@@ -63,7 +73,8 @@ export function WhyUs() {
                   </p>
                 </div>
               </Reveal>
-            ))}
+              );
+            })}
           </ul>
         </div>
 

@@ -10,7 +10,7 @@ export function buildMedicalBusinessSchema() {
     url: site.url,
     logo: `${site.url}/logo.svg`,
     image: `${site.url}/og-image.png`,
-    faxNumber: site.fax,
+    telephone: site.phone,
     email: site.email,
     address: {
       "@type": "PostalAddress",
@@ -22,8 +22,8 @@ export function buildMedicalBusinessSchema() {
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 38.8904,
-      longitude: -77.4319,
+      latitude: 38.7509,
+      longitude: -77.4753,
     },
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
@@ -45,6 +45,7 @@ export function buildMedicalBusinessSchema() {
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
+      telephone: site.phone,
       email: site.email,
       areaServed: "US",
       availableLanguage: "English",

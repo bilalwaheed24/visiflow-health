@@ -6,7 +6,7 @@ import { site } from "@/config/site";
 const trustChips = [
   "98% Clean Claim Rate",
   "US-Based Support",
-  "No Long-Term Contracts",
+  "HIPAA Compliance",
 ];
 
 export function Hero() {
