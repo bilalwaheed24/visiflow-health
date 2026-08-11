@@ -1,12 +1,18 @@
 export type ServiceIconId =
-  | "FileText"
-  | "RefreshCw"
-  | "BadgeCheck"
-  | "ShieldCheck"
-  | "Wallet"
-  | "AlertCircle"
   | "ClipboardCheck"
-  | "Stethoscope";
+  | "RefreshCw"
+  | "Monitor"
+  | "AlertCircle"
+  | "Headphones"
+  | "ShieldCheck"
+  | "Code2"
+  | "Siren"
+  | "HeartPulse"
+  | "CheckCheck"
+  | "BadgeCheck"
+  | "BarChart3"
+  | "Wallet"
+  | "Accessibility";
 
 export type Service = {
   id: string;
@@ -17,59 +23,87 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    id: "medical-billing-coding",
-    title: "Medical Billing & Coding",
-    icon: "FileText",
-    summary:
-      "Medical billing and coding is complex and time-consuming. Our certified coders handle ICD-10, CPT, and HCPCS coding with precision — reducing errors, accelerating reimbursements, and strengthening the financial health of your practice.",
+    id: "medical-billing",
+    title: "Medical Billing",
+    icon: "ClipboardCheck",
+    summary: "Certified professional medical billers at your service.",
   },
   {
-    id: "revenue-cycle-management",
-    title: "Revenue Cycle Management",
+    id: "revenue-cycle",
+    title: "Revenue Cycle",
     icon: "RefreshCw",
-    summary:
-      "Revenue cycle management is the backbone of a profitable practice. Visiflow.health manages your entire cycle — from patient registration to final payment posting — so you capture every dollar you've earned.",
+    summary: "End-to-end RCM management, maximize reimbursement.",
   },
   {
-    id: "credentialing-services",
-    title: "Credentialing Services",
-    icon: "BadgeCheck",
-    summary:
-      "Provider credentialing and payer enrollment done right the first time. We manage CAQH, re-credentialing, and contract negotiations so you can start seeing insured patients sooner.",
-  },
-  {
-    id: "eligibility-verification",
-    title: "Eligibility Verification",
-    icon: "ShieldCheck",
-    summary:
-      "Eligibility and benefit verification protects your revenue before the visit happens. We confirm coverage, copays, and deductibles in advance — cutting denied and delayed claims dramatically.",
-  },
-  {
-    id: "accounts-receivable",
-    title: "Accounts Receivable",
-    icon: "Wallet",
-    summary:
-      "Aging AR quietly drains practice cash flow. Our AR specialists relentlessly follow up on unpaid claims, resolve aged balances, and keep your days-in-AR consistently low.",
+    id: "remote-patient-monitoring",
+    title: "Remote Patient Monitoring",
+    icon: "Monitor",
+    summary: "Complete medical billing and coding for RPM devices.",
   },
   {
     id: "denial-management",
     title: "Denial Management",
     icon: "AlertCircle",
-    summary:
-      "Every denied claim is recoverable revenue. We identify root causes, appeal aggressively, and fix upstream workflow gaps so the same denial never happens twice.",
+    summary: "Prompt denial management and appeal filing.",
+  },
+  {
+    id: "virtual-medical-assistant",
+    title: "Virtual Medical Assistant",
+    icon: "Headphones",
+    summary: "24/7 VMA services to support clinical practices.",
+  },
+  {
+    id: "insurance-eligibility",
+    title: "Insurance Eligibility",
+    icon: "ShieldCheck",
+    summary: "Thorough insurance eligibility and verification of benefits.",
+  },
+  {
+    id: "medical-coding",
+    title: "Medical Coding",
+    icon: "Code2",
+    summary: "AHIMA & AAPC certified medical coders.",
+  },
+  {
+    id: "emergency-room-billing",
+    title: "Emergency Room Billing",
+    icon: "Siren",
+    summary: "Complete ER billing and coding solutions for providers.",
+  },
+  {
+    id: "chronic-care",
+    title: "Chronic Care",
+    icon: "HeartPulse",
+    summary: "Medical billing and coding for chronic illnesses.",
   },
   {
     id: "prior-authorization",
     title: "Prior Authorization",
-    icon: "ClipboardCheck",
-    summary:
-      "Prior authorization delays hurt patients and payments alike. We handle submissions, payer follow-up, and approvals so treatment starts on time and claims aren't rejected.",
+    icon: "CheckCheck",
+    summary: "24-48 hours prior authorization to minimize denials.",
   },
   {
-    id: "virtual-medical-scribe",
-    title: "Virtual Medical Scribe",
-    icon: "Stethoscope",
-    summary:
-      "As care shifts to telehealth, accurate documentation matters more than ever. Our HIPAA-trained virtual scribes document encounters in real time so you can look at the patient, not the screen.",
+    id: "medical-credentialing",
+    title: "Medical Credentialing",
+    icon: "BadgeCheck",
+    summary: "Provider credentialing, enrollment and contracting.",
+  },
+  {
+    id: "healthcare-data-analytic",
+    title: "Healthcare Data Analytic",
+    icon: "BarChart3",
+    summary: "AI-driven data analytics & reporting for informed decisions.",
+  },
+  {
+    id: "physician-billing",
+    title: "Physician Billing",
+    icon: "Wallet",
+    summary: "Reduce billing errors and maximize revenue.",
+  },
+  {
+    id: "rehab-medical-billing",
+    title: "Rehab Medical Billing",
+    icon: "Accessibility",
+    summary: "Providing cutting-edge rehab revenue cycle management services.",
   },
 ];

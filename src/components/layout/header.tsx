@@ -1,24 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  Menu,
-  Brain,
-  Filter,
-  Radiation,
-  Bone,
-  HeartPulse,
-  Apple,
-  Smile,
-  Droplet,
-  Sun,
-  Baby,
-  Ribbon,
-  Bandage,
-  Flower,
-  Ear,
-  type LucideIcon,
-} from "lucide-react";
+import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -29,61 +12,11 @@ import {
 import { Logo } from "@/components/layout/logo";
 import { navLinks, megaMenuLabels } from "@/components/layout/nav-links";
 import { SmoothAnchor } from "@/components/shared/smooth-anchor";
+import { serviceIcons } from "@/components/shared/service-card";
 import { site } from "@/config/site";
 import { specialties } from "@/data/specialties";
+import { services } from "@/data/services";
 import { cn } from "@/lib/utils";
-
-type ServiceMenuIconId =
-  | "Brain"
-  | "Filter"
-  | "Radiation"
-  | "Bone"
-  | "HeartPulse"
-  | "Apple"
-  | "Smile"
-  | "Droplet"
-  | "Sun"
-  | "Baby"
-  | "Ribbon"
-  | "Bandage"
-  | "Flower"
-  | "Ear";
-
-// Hardcoded independently of data/specialties.ts so this dropdown always shows
-// the medical-specialty list regardless of what the Specialty section displays.
-const serviceMenuItems: { name: string; icon: ServiceMenuIconId }[] = [
-  { name: "Mental Health Billing", icon: "Brain" },
-  { name: "Nephrology Billing", icon: "Filter" },
-  { name: "Radiology Billing", icon: "Radiation" },
-  { name: "Orthopedic Billing", icon: "Bone" },
-  { name: "Cardiology Billing", icon: "HeartPulse" },
-  { name: "Dietitian Billing", icon: "Apple" },
-  { name: "Dental Billing", icon: "Smile" },
-  { name: "Urology Billing", icon: "Droplet" },
-  { name: "Dermatology Billing", icon: "Sun" },
-  { name: "Pediatric Billing", icon: "Baby" },
-  { name: "Oncology Billing", icon: "Ribbon" },
-  { name: "Wound Care Billing", icon: "Bandage" },
-  { name: "Allergy Billing", icon: "Flower" },
-  { name: "ENT Billing", icon: "Ear" },
-];
-
-const serviceMenuIcons: Record<ServiceMenuIconId, LucideIcon> = {
-  Brain,
-  Filter,
-  Radiation,
-  Bone,
-  HeartPulse,
-  Apple,
-  Smile,
-  Droplet,
-  Sun,
-  Baby,
-  Ribbon,
-  Bandage,
-  Flower,
-  Ear,
-};
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -172,12 +105,12 @@ export function Header() {
                   >
                     <div className="rounded-[14px] border border-mint-border bg-white p-5 shadow-lg">
                       <div className="grid grid-cols-3 gap-2">
-                        {serviceMenuItems.map((specialty) => {
-                          const Icon = serviceMenuIcons[specialty.icon];
+                        {services.map((service) => {
+                          const Icon = serviceIcons[service.icon];
                           return (
                             <SmoothAnchor
-                              key={specialty.name}
-                              href="#contact"
+                              key={service.id}
+                              href="#services"
                               onNavigate={() => setOpenMenu(null)}
                               className="flex items-center gap-2.5 rounded-lg p-2 hover:bg-mint"
                             >
@@ -185,7 +118,7 @@ export function Header() {
                                 <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
                               </span>
                               <span className="text-sm font-medium text-primary-deep">
-                                {specialty.name}
+                                {service.title}
                               </span>
                             </SmoothAnchor>
                           );
@@ -193,11 +126,11 @@ export function Header() {
                       </div>
                       <div className="mt-3 flex justify-end border-t border-mint-border pt-3">
                         <SmoothAnchor
-                          href="#specialties"
+                          href="#services"
                           onNavigate={() => setOpenMenu(null)}
                           className="inline-flex min-h-[40px] items-center rounded-md bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover"
                         >
-                          View All Medical Specialties
+                          View All Services
                         </SmoothAnchor>
                       </div>
                     </div>

@@ -3,34 +3,46 @@
 import { useId, useState } from "react";
 import {
   ChevronDown,
-  FileText,
-  RefreshCw,
-  BadgeCheck,
-  ShieldCheck,
-  Wallet,
-  AlertCircle,
   ClipboardCheck,
-  Stethoscope,
+  RefreshCw,
+  Monitor,
+  AlertCircle,
+  Headphones,
+  ShieldCheck,
+  Code2,
+  Siren,
+  HeartPulse,
+  CheckCheck,
+  BadgeCheck,
+  BarChart3,
+  Wallet,
+  Accessibility,
   type LucideIcon,
 } from "lucide-react";
 import type { Service, ServiceIconId } from "@/data/services";
 import { cn } from "@/lib/utils";
 
-const icons: Record<ServiceIconId, LucideIcon> = {
-  FileText,
-  RefreshCw,
-  BadgeCheck,
-  ShieldCheck,
-  Wallet,
-  AlertCircle,
+export const serviceIcons: Record<ServiceIconId, LucideIcon> = {
   ClipboardCheck,
-  Stethoscope,
+  RefreshCw,
+  Monitor,
+  AlertCircle,
+  Headphones,
+  ShieldCheck,
+  Code2,
+  Siren,
+  HeartPulse,
+  CheckCheck,
+  BadgeCheck,
+  BarChart3,
+  Wallet,
+  Accessibility,
 };
 
 export function ServiceCard({ service }: { service: Service }) {
   const [expanded, setExpanded] = useState(false);
   const contentId = useId();
-  const Icon = icons[service.icon];
+  const Icon = serviceIcons[service.icon];
 
   return (
     <div className="group rounded-[14px] border border-mint-border bg-white p-8 shadow-[0_1px_3px_rgba(16,24,40,0.06)] transition-all duration-[220ms] ease-out hover:-translate-y-1 hover:border-accent hover:shadow-[0_12px_28px_rgba(21,156,92,0.12)]">
